@@ -11,3 +11,6 @@ wheels/
 
 # Environment variables and secrets
 .env
+
+.venv/
+venv/
