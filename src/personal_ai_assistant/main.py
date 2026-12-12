@@ -2,11 +2,20 @@
 from dotenv import load_dotenv
 from groq import Groq, AuthenticationError, RateLimitError, APIConnectionError, APIStatusError
 import os
+import streamlit as st
+'''load_dotenv()
+
+api_key = os.getenv("GROQ_API_KEY")'''
 
 load_dotenv()
 
-api_key = os.getenv("GROQ_API_KEY")
-
+api_key = st.secrets.get(
+    "GROQ_API_KEY",
+    os.getenv("GROQ_API_KEY")
+)
+if not api_key:
+    st.error("GROQ_API_KEY not found. Please check your Secrets.")
+    st.stop()
 client = Groq(api_key=api_key)
 
 # Store conversation messages
